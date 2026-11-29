@@ -37,15 +37,17 @@ def test_products_are_nested_in_representation():
     assert len(data["product"]) == 3
     assert {p["title"] for p in data["product"]} == {p.title for p in products}
     assert set(data["product"][0].keys()) == {
-        "title", "description", "price", "active", "category",
+        "title",
+        "description",
+        "price",
+        "active",
+        "category",
     }
 
 
 @pytest.mark.django_db
 def test_total_is_sum_of_product_prices():
-    order = OrderFactory(
-        product=[ProductFactory(price=10), ProductFactory(price=25), ProductFactory(price=5)]
-    )
+    order = OrderFactory(product=[ProductFactory(price=10), ProductFactory(price=25), ProductFactory(price=5)])
 
     assert OrderSerializer(order).data["total"] == 40
 

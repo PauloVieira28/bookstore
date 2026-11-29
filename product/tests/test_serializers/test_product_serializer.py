@@ -39,7 +39,11 @@ def test_categories_are_nested_in_representation():
     assert len(data["category"]) == 2
     assert {c["title"] for c in data["category"]} == {c.title for c in categories}
     assert set(data["category"][0].keys()) == {
-        "title", "description", "price", "active", "category",
+        "title",
+        "description",
+        "price",
+        "active",
+        "category",
     }
 
 
